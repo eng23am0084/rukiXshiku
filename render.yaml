@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: rukixshiku
+    runtime: docker
+    plan: free
+    numInstances: 1
+    healthCheckPath: /api/health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ALLOWED_HOSTS
+        value: ""
+      - key: CORS_ORIGINS
+        value: ""
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "8"

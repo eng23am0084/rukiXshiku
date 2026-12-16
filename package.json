@@ -1,0 +1,11 @@
+{
+  "name": "rukixshiku",
+  "private": true,
+  "scripts": {
+    "install:client": "npm install --prefix client",
+    "server": "backend\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000",
+    "client": "npm --prefix client run dev",
+    "test": "backend\\.venv\\Scripts\\python.exe -m pytest backend/tests -q",
+    "build": "npm --prefix client run build"
+  }
+}
